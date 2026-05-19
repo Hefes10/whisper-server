@@ -1,0 +1,15 @@
+[project]
+name = "whisper-server"
+version = "1.0.0"
+description = "Pipeline de transcripción de reuniones con Whisper local + resúmenes con Claude. Bot-free, GPU-accelerated, multi-contexto."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40.0",
+    "faster-whisper>=1.1.0",
+    "nvidia-cublas-cu12",
+    "nvidia-cudnn-cu12",
+    "pyyaml>=6.0",
+    "requests>=2.30.0",
+    "watchdog>=6.0.0",
+]

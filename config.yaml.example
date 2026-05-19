@@ -1,0 +1,63 @@
+# Configuración del sistema de transcripción y resumen
+#
+# Copiá este archivo como config.yaml y ajustá los valores a tu setup.
+
+contexts:
+  trabajo:
+    inbox: /mnt/transcripciones/trabajo/inbox
+    procesando: /mnt/transcripciones/trabajo/procesando
+    procesados: /mnt/transcripciones/trabajo/procesados
+    errores: /mnt/transcripciones/trabajo/errores
+    prompt_file: prompts/trabajo.md
+    model: claude-opus-4-5
+
+  auditoria:
+    inbox: /mnt/transcripciones/auditoria/inbox
+    procesando: /mnt/transcripciones/auditoria/procesando
+    procesados: /mnt/transcripciones/auditoria/procesados
+    errores: /mnt/transcripciones/auditoria/errores
+    prompt_file: prompts/auditoria.md
+    model: claude-opus-4-5
+
+  proyecto-final:
+    inbox: /mnt/transcripciones/proyecto-final/inbox
+    procesando: /mnt/transcripciones/proyecto-final/procesando
+    procesados: /mnt/transcripciones/proyecto-final/procesados
+    errores: /mnt/transcripciones/proyecto-final/errores
+    prompt_file: prompts/proyecto-final.md
+    model: claude-opus-4-5
+
+settings:
+  # Configuración de Whisper
+  # Modelos disponibles: tiny, base, small, medium, large-v3, large-v3-turbo
+  # Para GPU 1050 Ti (4GB VRAM) con INT8: medium es el sweet spot
+  whisper_model: medium
+  whisper_compute_type: int8  # int8 es óptimo para GPUs Pascal (sin Tensor Cores)
+  whisper_device: cuda         # cuda | cpu
+  whisper_language: es
+
+  # Organización de archivos procesados
+  archive_by_month: true  # crea subcarpetas YYYY-MM dentro de procesados/
+
+  # Auto-shutdown de la VM cuando no hay actividad
+  idle_minutes_before_shutdown: 15
+
+  # Notificaciones push via ntfy.sh
+  # Topic debe ser único y difícil de adivinar (es público)
+  # Ejemplo: whisper-tunombre-XXXX donde XXXX es random
+  ntfy_topic: cambiame-por-tu-topic-unico
+  ntfy_url: https://ntfy.sh
+
+  # Extensiones de archivos reconocidos como audio/video
+  audio_extensions:
+    - .mp3
+    - .m4a
+    - .wav
+    - .flac
+    - .ogg
+    - .opus
+    - .mp4
+    - .mkv
+    - .mov
+    - .webm
+    - .aac

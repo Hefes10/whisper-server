@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+
+# uv
+uv.lock
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Local config (con credenciales o paths específicos)
+config.yaml
+.env
+*.env
+
+# Logs locales
+*.log
+
+# Pruebas / archivos temporales
+*.mkv
+*.mp4
+*.mp3
+*.m4a
+*.wav
+test_*
+tmp/
+
+# Modelos descargados (no committear, pesan mucho)
+models/

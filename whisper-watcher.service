@@ -1,0 +1,30 @@
+[Unit]
+Description=Whisper Watcher - Auto transcription and summarization service
+Documentation=https://github.com/hefes10/whisper-server
+After=network-online.target mnt-transcripciones.mount
+Wants=network-online.target
+Requires=mnt-transcripciones.mount
+
+[Service]
+Type=simple
+User=hefes10
+Group=hefes10
+WorkingDirectory=/home/hefes10/whisper-server
+EnvironmentFile=/etc/whisper-server.env
+Environment=LD_LIBRARY_PATH=/home/hefes10/whisper-server/.venv/lib/python3.11/site-packages/nvidia/cublas/lib:/home/hefes10/whisper-server/.venv/lib/python3.11/site-packages/nvidia/cudnn/lib
+ExecStart=/home/hefes10/.local/bin/uv run watcher.py
+
+# Reinicio automático si crashea
+Restart=on-failure
+RestartSec=30s
+
+# Cuando el watcher hace sudo shutdown, terminamos limpiamente
+SuccessExitStatus=0 143
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=whisper-watcher
+
+[Install]
+WantedBy=multi-user.target
